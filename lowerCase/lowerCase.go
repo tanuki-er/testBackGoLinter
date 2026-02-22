@@ -54,9 +54,15 @@ func run(pass *analysis.Pass) (interface{}, error) {
 				return true
 			}
 
+			// Первая проверка
 			firstRune := []rune(msg)[0]
 			if unicode.IsUpper(firstRune) {
 				pass.Reportf(lit.Pos(), "log message should start with lowercase letter")
+			}
+
+			// Вторая проверка
+			if !validateEnglish(msg) {
+				pass.Reportf(lit.Pos(), "log message must contain only English characters")
 			}
 
 			return true
@@ -64,4 +70,13 @@ func run(pass *analysis.Pass) (interface{}, error) {
 	}
 
 	return nil, nil
+}
+
+func validateEnglish(msg string) bool {
+	for _, r := range msg {
+		if r > 127 {
+			return false
+		}
+	}
+	return true
 }
