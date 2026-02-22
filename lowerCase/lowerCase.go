@@ -3,6 +3,7 @@ package lowerCase
 import (
 	"go/ast"
 	"go/token"
+	"regexp"
 	"strings"
 	"unicode"
 
@@ -14,6 +15,8 @@ var Analyzer = &analysis.Analyzer{
 	Doc:  "checks that log messages start with lowercase letter",
 	Run:  run,
 }
+
+var englishRegexp = regexp.MustCompile(`^[a-zA-Z0-9 ]+$`)
 
 func run(pass *analysis.Pass) (interface{}, error) {
 	for _, file := range pass.Files {
@@ -62,7 +65,7 @@ func run(pass *analysis.Pass) (interface{}, error) {
 
 			// Вторая проверка
 			if !validateEnglish(msg) {
-				pass.Reportf(lit.Pos(), "log message must contain only English characters")
+				pass.Reportf(lit.Pos(), "log message must contain only English letters, numbers, and spaces")
 			}
 
 			return true
@@ -73,10 +76,5 @@ func run(pass *analysis.Pass) (interface{}, error) {
 }
 
 func validateEnglish(msg string) bool {
-	for _, r := range msg {
-		if r > 127 {
-			return false
-		}
-	}
-	return true
+	return englishRegexp.MatchString(msg)
 }
