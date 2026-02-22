@@ -18,6 +18,8 @@ var Analyzer = &analysis.Analyzer{
 
 var englishRegexp = regexp.MustCompile(`^[a-zA-Z0-9 ]+$`)
 
+var invalidSymbolsRegexp = regexp.MustCompile(`[^a-zA-Z0-9 ]`)
+
 func run(pass *analysis.Pass) (interface{}, error) {
 	for _, file := range pass.Files {
 		ast.Inspect(file, func(n ast.Node) bool {
@@ -66,6 +68,11 @@ func run(pass *analysis.Pass) (interface{}, error) {
 			// Вторая проверка
 			if !validateEnglish(msg) {
 				pass.Reportf(lit.Pos(), "log message must contain only English letters, numbers, and spaces")
+			}
+
+			// Третья проверка
+			if invalidSymbolsRegexp.MatchString(msg) {
+				pass.Reportf(lit.Pos(), "log message must not contain special symbols or emojis")
 			}
 
 			return true
