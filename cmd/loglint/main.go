@@ -1,11 +1,11 @@
 package main
 
 import (
-	"github.com/tanuki-er/testBackGoLinter/lowerCase"
+	"github.com/tanuki-er/testBackGoLinter/analyzer"
 	"golang.org/x/tools/go/analysis/singlechecker"
 )
 
 func main() {
-	singlechecker.Main(lowerCase.Analyzer)
+	singlechecker.Main(analyzer.Analyzer)
 
 }

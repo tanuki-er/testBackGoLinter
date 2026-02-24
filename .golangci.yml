@@ -1,0 +1,9 @@
+linters-settings:
+  custom:
+    loglint:
+      path: ./loglint.so
+      description: Log message style checker
+      original-url: github.com/yourname/loglint
+linters:
+  enable:
+    - loglint
